@@ -1,0 +1,22 @@
+$ node --check imagedetector/static/app.js
+
+Exit status: 0
+
+$ node tests/test_ui.cjs
+PASS: model defaults, changed defaults, custom edits, blank model query fallback, scoped creation payload, candidate geometry/escaping/reference preview, bulk selection payload, busy double-click guard, skipped feedback, pagination recovery, per-face model names, group-face selection, rename refresh, pending/suggested/unknown/conflict labels, reference labels, and safe name rendering.
+
+Exit status: 0
+
+$ node tests/test_ui_model_uploads.cjs
+PASS: upload defaults, permission gate, one creation, sequential Blob requests, CSRF/filename encoding, duplicate click guard, per-file failure/retry, reused-photo assignment note, contact/alias create and edit payloads, repeatable social accounts, same-platform accounts, account edits/removal/validation/escaping, limits, collection-only mode, plain creation, durable result reopening, original face index and exact key, stale selection rejection and reanalysis recovery, processing retry, safe local media previews, modal detachment, retained retries, polling scope, object URL cleanup, stable creation tokens, committed-create response recovery, replay PATCH failure retention, and edits applied on retry.
+
+Exit status: 0
+
+$ node tests/test_ui_monitoring.cjs
+PASS: monitoring navigation, explicit schedules, query/privacy preview, request estimates, engine coverage/errors, secret masking, provider saves, scoped one-shot runs, findings escaping, stable selection, selected-only bulk review, exact statuses, approval-gated editable removal drafts, official links, local copy, manual URL validation, CSRF, duplicate-action guards, and stale-modal/navigation protection.
+
+Exit status: 0
+
+$ bash -n install.sh image-detector.sh
+
+Exit status: 0

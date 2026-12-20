@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171316">
+  <meta name="description" content="Your private image collection, search and recognition workspace.">
+  <title>Image Detector</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <section id="login-screen" class="login-screen" hidden>
+    <div class="login-card">
+      <img class="login-mark" src="/icon.svg" width="56" height="56" alt="">
+      <p class="eyebrow">YOUR PRIVATE VISUAL WORKSPACE</p>
+      <h1>Image Detector<span class="red-dot">.</span></h1>
+      <p class="muted">Collect with intention. Find what matters.</p>
+      <form id="login-form">
+        <label for="password">Workspace password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+        <p id="login-error" class="error-text" role="alert"></p>
+        <button class="button primary full" type="submit">Open workspace <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="login-footnote">Use the password you set during installation.<br>To reset it, stop the server, then run<br><code>bash image-detector.sh setup</code>.</p>
+      <span class="local-note"><span class="status-dot"></span> Locally hosted · Your collection stays here</span>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <div id="nav-scrim" class="nav-scrim" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview"><img src="/icon.svg" width="36" height="36" alt=""><span>Image<br><strong>Detector</strong></span><span class="brand-version">01</span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav id="navigation">
+        <a href="#overview" data-route="overview"><span data-icon="dashboard"></span>Overview</a>
+        <a href="#search" data-route="search"><span data-icon="search"></span>Image library <span class="nav-count" id="nav-image-count">0</span></a>
+        <a href="#jobs" data-route="jobs"><span data-icon="layers"></span>Collection jobs <span class="nav-count" id="nav-running-count"></span></a>
+        <a href="#models" data-route="models"><span data-icon="users"></span>Model manager</a>
+        <a href="#monitoring" data-route="monitoring"><span data-icon="search"></span>Monitoring</a>
+        <a href="#enrollment" data-route="enrollment"><span data-icon="scan"></span>Face enrollment <span class="nav-count" id="nav-enrollment-count"></span></a>
+        <a href="#tagging" data-route="tagging"><span data-icon="tag"></span>Auto tags</a>
+      </nav>
+      <p class="nav-label nav-label-second">SYSTEM</p>
+      <nav>
+        <a href="#recognition" data-route="recognition"><span data-icon="scan"></span>Recognition</a>
+        <a href="#logs" data-route="logs"><span data-icon="terminal"></span>Live logs</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection"><span class="status-dot" id="connection-dot"></span><span id="connection-text">Server connected</span></div>
+        <div class="sidebar-meta"><span id="version-label">v1.0.0</span><button id="logout-button" class="link-button">Sign out <span data-icon="logout"></span></button></div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button id="menu-button" class="icon-button mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-right"><span class="privacy-label"><span data-icon="lock"></span> Private workspace</span><button id="global-new-job" class="button primary small"><span data-icon="plus"></span><span>New collection</span></button></div>
+      </header>
+      <main id="main-content" tabindex="-1">
+        <div id="page" aria-live="polite"><div class="loading-state"><span class="spinner"></span>Opening your workspace…</div></div>
+      </main>
+      <footer class="workspace-footer"><span>Image Detector <span class="muted">/</span> Your visual workspace</span><span>Private · On your server</span></footer>
+    </div>
+  </div>
+
+  <dialog id="modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal-header"><h2 id="modal-title"></h2><button id="modal-close" class="icon-button" aria-label="Close dialog"><span data-icon="close"></span></button></div>
+    <div id="modal-content" class="modal-content"></div>
+  </dialog>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">Enable JavaScript to use the Image Detector web interface. The server and command line tools continue to work without it.</div></noscript>
+</body>
+</html>
